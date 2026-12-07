@@ -1,0 +1,122 @@
+{
+  "realm": "gestion-documents",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "accessTokenLifespan": 900,
+  "roles": {
+    "client": {
+      "documents-app": [
+        {
+          "name": "admin",
+          "description": "Accès complet : lecture, ajout et suppression"
+        },
+        {
+          "name": "editor",
+          "description": "Lecture et ajout de documents"
+        },
+        {
+          "name": "reader",
+          "description": "Lecture seule des documents"
+        }
+      ]
+    }
+  },
+  "clients": [
+    {
+      "clientId": "documents-app",
+      "name": "Application Gestion de Documents",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "https://localhost:3443/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "https://localhost:3443"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3000/*##https://localhost:3443/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "documents-app-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "documents-app",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin-user",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Admin",
+      "email": "admin@example.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Password123!",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "documents-app": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "username": "editor-user",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Bob",
+      "lastName": "Editor",
+      "email": "editor@example.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Password123!",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "documents-app": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "username": "reader-user",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Charlie",
+      "lastName": "Reader",
+      "email": "reader@example.local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Password123!",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "documents-app": [
+          "reader"
+        ]
+      }
+    }
+  ]
+}

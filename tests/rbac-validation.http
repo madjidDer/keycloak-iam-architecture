@@ -1,0 +1,41 @@
+### Note : Avec docker-compose.yml (FORCE_HTTPS=true), l'API répond sur https://localhost:3443.
+### En mode développement local avec FORCE_HTTPS=false, remplacez https://localhost:3443 par http://localhost:3000.
+
+### 1. Récupération des tokens JWT via Keycloak
+# @name loginAdmin
+POST http://localhost:8080/realms/gestion-documents/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=documents-app&grant_type=password&username=admin-user&password=Password123!
+
+###
+# @name loginReader
+POST http://localhost:8080/realms/gestion-documents/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=documents-app&grant_type=password&username=reader-user&password=Password123!
+
+### 2. Requête sans jeton -> Attendu : 401 Unauthorized
+GET https://localhost:3443/api/files
+
+### 3. Lecture avec le rôle reader -> Attendu : 200 OK
+GET https://localhost:3443/api/files
+Authorization: Bearer {{loginReader.response.body.access_token}}
+
+### 4. Tentative d'écriture avec le rôle reader -> Attendu : 403 Forbidden
+POST https://localhost:3443/api/files
+Content-Type: application/json
+Authorization: Bearer {{loginReader.response.body.access_token}}
+
+{
+  "name": "Tentative_Non_Autorisee.pdf"
+}
+
+### 5. Ajout d'un document avec le rôle admin -> Attendu : 201 Created
+POST https://localhost:3443/api/files
+Content-Type: application/json
+Authorization: Bearer {{loginAdmin.response.body.access_token}}
+
+{
+  "name": "Architecture_IAM_Keycloak.pdf"
+}

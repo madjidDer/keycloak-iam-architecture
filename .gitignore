@@ -1,0 +1,8 @@
+node_modules/
+.env
+**/pki/*.key
+**/pki/*.crt
+**/pki/*.pem
+examples/node-express-rbac/files.json
+data/*.json
+.DS_Store

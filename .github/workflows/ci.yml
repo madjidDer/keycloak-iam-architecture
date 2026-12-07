@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-node-app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/node-express-rbac
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: examples/node-express-rbac/package-lock.json
+      - run: npm ci
+      - run: npm test

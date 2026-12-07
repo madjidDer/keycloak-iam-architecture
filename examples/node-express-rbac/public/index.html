@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocVault — Gestion Sécurisée Keycloak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader" class="loader-container">
+    <div class="spinner"></div>
+    <p>Vérification de la session Keycloak...</p>
+</div>
+
+<main id="app" class="container hidden">
+    <header class="topbar">
+        <div class="brand">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>DocVault</span>
+        </div>
+
+        <div class="user-menu">
+            <span id="username" class="username"></span>
+            <span id="roleBadge" class="badge"></span>
+            <button id="logoutBtn" type="button" class="btn btn-ghost">Déconnexion</button>
+        </div>
+    </header>
+
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h1>Documents chiffrés</h1>
+                <p class="subtitle">Stockage chiffré AES-256-GCM • Contrôle d'accès OIDC / RBAC</p>
+            </div>
+            <span id="docCount" class="counter">0 document</span>
+        </div>
+
+        <form id="addZone" class="add-form">
+            <input type="text" id="newFile" placeholder="Nom du nouveau document (ex: Architecture_IAM.pdf)" required>
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </form>
+
+        <ul id="fileList" class="doc-list"></ul>
+        <div id="emptyState" class="empty-state hidden">
+            Aucun document enregistré dans le coffre.
+        </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+</main>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
